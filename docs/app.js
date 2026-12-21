@@ -13,6 +13,50 @@ function drawChart(){const id=document.getElementById("product-select").value,mo
 
 function getPriceRange(snapshot){const products=(snapshot?.products||[]).filter(p=>Number(p.volume_litres)>0&&Number(p.price)>=0).map(p=>({rate:p.price/p.volume_litres*100,volume:Number(p.volume_litres)})).filter(p=>Number.isFinite(p.rate));if(!products.length)return null;return{min:products.reduce((a,b)=>b.rate<a.rate?b:a),max:products.reduce((a,b)=>b.rate>a.rate?b:a)};}
 function renderRangeTracker(){const current=trackerData.current||{},range=getPriceRange(current);if(!range)return;document.getElementById("overall-min").textContent=pence(range.min.rate);document.getElementById("overall-min-volume").textContent="Best rate: "+range.min.volume.toLocaleString("en-GB")+" L package";document.getElementById("overall-max").textContent=pence(range.max.rate);document.getElementById("overall-max-volume").textContent="Highest rate: "+range.max.volume.toLocaleString("en-GB")+" L package";document.getElementById("overall-spread").textContent=pence(range.max.rate-range.min.rate);document.getElementById("range-updated").textContent="Updated "+dateTime(current.checked_at);drawRangeChart();}
-function drawRangeChart(){const snapshots=[...(trackerData.history||[]),trackerData.current||{}].filter((s,i,a)=>s.checked_at&&a.findIndex(x=>x.checked_at===s.checked_at)===i).sort((a,b)=>new Date(a.checked_at)-new Date(b.checked_at)),points=snapshots.map(s=>({date:s.checked_at,range:getPriceRange(s)})).filter(p=>p.range),canvas=document.getElementById("range-chart"),empty=document.getElementById("range-chart-empty"),ctx=canvas.getContext("2d"),w=canvas.clientWidth,h=canvas.clientHeight,dpr=window.devicePixelRatio||1;canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);document.getElementById("range-history-count").textContent=points.length+" recorded checks";if(!points.length){empty.style.display="grid";return;}empty.style.display="none";const vals=points.flatMap(p=>[p.range.min.rate,p.range.max.rate]),min=Math.min(...vals),max=Math.max(...vals),span=max-min||1,lo=min-span*.14,hi=max+span*.14,pad={l:58,r:18,t:18,b:34},x=i=>pad.l+(points.length===1?.5:i/(points.length-1))*(w-pad.l-pad.r),y=v=>pad.t+(hi-v)/(hi-lo)*(h-pad.t-pad.b);ctx.font="10px system-ui";ctx.fillStyle="#7e8e86";ctx.strokeStyle="#e8ede8";ctx.lineWidth=1;for(let i=0;i<4;i++){const v=lo+(hi-lo)*i/3,yy=y(v);ctx.beginPath();ctx.moveTo(pad.l,yy);ctx.lineTo(w-pad.r,yy);ctx.stroke();ctx.fillText(pence(v),3,yy+3);}const drawLine=(key,color)=>{ctx.strokeStyle=color;ctx.lineWidth=2.5;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(x(i),y(p.range[key].rate)):ctx.moveTo(x(i),y(p.range[key].rate)));ctx.stroke();ctx.fillStyle=color;points.forEach((p,i)=>{ctx.beginPath();ctx.arc(x(i),y(p.range[key].rate),3.5,0,Math.PI*2);ctx.fill();});};drawLine("max","#b47b32");drawLine("min","#327455");ctx.fillStyle="#7e8e86";ctx.font="10px system-ui";ctx.fillText(shortDate(points[0].date),pad.l,h-7);if(points.length>1)ctx.fillText(shortDate(points[points.length-1].date),Math.max(pad.l,w-pad.r-75),h-7);}
+function drawRangeChart(){
+  const canvas=document.getElementById("range-chart");
+  const empty=document.getElementById("range-chart-empty");
+  const count=document.getElementById("range-history-count");
+  const snapshots=[...(trackerData.history||[]),trackerData.current||{}]
+    .filter((s,i,a)=>s.checked_at&&a.findIndex(x=>x.checked_at===s.checked_at)===i)
+    .sort((a,b)=>new Date(a.checked_at)-new Date(b.checked_at));
+  const points=snapshots.map(s=>({date:s.checked_at,range:getPriceRange(s)})).filter(p=>p.range);
+  count.textContent=points.length+" recorded checks";
+  const w=Math.max(320,Math.round(canvas.getBoundingClientRect().width));
+  const h=Math.max(180,Math.round(canvas.getBoundingClientRect().height));
+  const dpr=Math.max(1,window.devicePixelRatio||1);
+  canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);
+  const ctx=canvas.getContext("2d");
+  if(!ctx){empty.style.display="grid";empty.textContent="Your browser could not initialise the chart.";return;}
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,w,h);
+  if(!points.length){
+    empty.style.display="grid";
+    empty.textContent="The range history will build as the tracker completes more checks.";
+    return;
+  }
+  empty.style.display="none";
+  const vals=points.flatMap(p=>[p.range.min.rate,p.range.max.rate]);
+  const min=Math.min(...vals),max=Math.max(...vals),span=max-min||1;
+  const lo=min-span*.14,hi=max+span*.14,pad={l:62,r:18,t:18,b:34};
+  const x=i=>pad.l+(points.length===1?.5:i/(points.length-1))*(w-pad.l-pad.r);
+  const y=v=>pad.t+(hi-v)/(hi-lo)*(h-pad.t-pad.b);
+  ctx.font="10px system-ui";ctx.fillStyle="#7e8e86";ctx.strokeStyle="#e8ede8";ctx.lineWidth=1;
+  for(let i=0;i<4;i++){
+    const v=lo+(hi-lo)*i/3,yy=y(v);
+    ctx.beginPath();ctx.moveTo(pad.l,yy);ctx.lineTo(w-pad.r,yy);ctx.stroke();
+    ctx.fillText(pence(v),3,yy+3);
+  }
+  const drawLine=(key,color)=>{
+    ctx.strokeStyle=color;ctx.lineWidth=2.5;ctx.beginPath();
+    points.forEach((p,i)=>i?ctx.lineTo(x(i),y(p.range[key].rate)):ctx.moveTo(x(i),y(p.range[key].rate)));
+    ctx.stroke();ctx.fillStyle=color;
+    points.forEach((p,i)=>{ctx.beginPath();ctx.arc(x(i),y(p.range[key].rate),4,0,Math.PI*2);ctx.fill();});
+  };
+  drawLine("max","#b47b32");drawLine("min","#327455");
+  ctx.fillStyle="#7e8e86";ctx.font="10px system-ui";
+  ctx.fillText(shortDate(points[0].date),pad.l,h-7);
+  if(points.length>1)ctx.fillText(shortDate(points[points.length-1].date),Math.max(pad.l,w-pad.r-75),h-7);
+}
 
 window.addEventListener("resize",()=>{if(trackerData){drawChart();drawRangeChart();}});start();
