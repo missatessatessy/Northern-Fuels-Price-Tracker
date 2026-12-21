@@ -19,24 +19,32 @@ def extract_heating_oil():
             page.goto(URL, wait_until="domcontentloaded", timeout=60000)
             page.wait_for_timeout(5000)
 
-            # Find the visible Heating Oil text wherever the site places its category control.
-            # The previous selector list missed the site's actual clickable element,
-            # leaving the default LPG category selected.
-            clicked = False
-            candidates = page.get_by_text("Heating Oil", exact=True).all()
-            for candidate in candidates:
-                try:
-                    if not candidate.is_visible():
-                        continue
-                    candidate.click(timeout=5000)
-                    clicked = True
-                    page.wait_for_timeout(3000)
-                    # Confirm the category changed by checking for litre-based cards.
-                    units = page.locator("div.variant-group div.packages-row div.pkg-card .pkg-amount span").all_inner_texts()
-                    if any(u.strip().lower() in {"l", "litre", "litres", "liter", "liters"} for u in units):
-                        break
-                except Exception:
-                    continue
+            # Select the site's actual Home Heating Fuel tab. The visible label is
+            # not "Heating Oil"; that mismatch left the Gas Bottles tab selected.
+            tabs = page.locator("div.product-tabs button.product-tab")
+            heating_index = tabs.evaluate_all("""tabs => tabs.findIndex(tab =>
+              (tab.querySelector('.tab-name')?.textContent || '').trim() === 'Home Heating Fuel'
+            )""")
+            if heating_index < 0:
+                raise RuntimeError("Could not find the Home Heating Fuel category tab.")
+
+            heating_tab = tabs.nth(heating_index)
+            if "active" not in (heating_tab.get_attribute("class") or "").split():
+                heating_tab.click(timeout=10000)
+
+            # Verify both the selected category and its litre-based package cards
+            # before reading prices. Never fall back to the Gas Bottles category.
+            page.wait_for_function("""() => {
+              const activeTab = document.querySelector(
+                'div.product-tabs button.product-tab.active .tab-name'
+              );
+              if ((activeTab?.textContent || '').trim() !== 'Home Heating Fuel') return false;
+              const units = [...document.querySelectorAll(
+                'div.variant-group div.packages-row div.pkg-card .pkg-amount span'
+              )].map(el => (el.textContent || '').trim().toLowerCase());
+              return units.some(unit => ['l', 'litre', 'litres', 'liter', 'liters'].includes(unit));
+            }""", timeout=30000)
+            page.wait_for_timeout(1000)
 
             # Read package cards from the exact structure identified by the user.
             page.wait_for_selector("div.variant-group div.packages-row div.pkg-card div.pkg-price", timeout=20000)
