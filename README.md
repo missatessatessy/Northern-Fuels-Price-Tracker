@@ -1,52 +1,34 @@
 # Northern Fuels Price Tracker
 
-A free tracker for prices published at https://northernfuels.im/products. The dashboard and data are hosted with GitHub Pages; scheduled checks run with GitHub Actions. MacroDroid can poll the plain-text notification endpoint.
+Tracks visible **Heating Oil** package prices at https://northernfuels.im/products. GitHub Pages hosts the dashboard and data; GitHub Actions checks the supplier page every six hours.
 
-## Set up the tracker
+## Published addresses
 
-1. Sign in to GitHub as **missatessatessy**.
-2. This repository is currently private. For GitHub Pages on the free plan, change it to **public** under **Settings → General → Danger Zone → Change repository visibility**. Alternatively, keep it private if your GitHub plan supports Pages for private repositories.
-3. The project files are uploaded at the repository root.
-4. Open **Settings → Pages**. Choose **Deploy from a branch**, branch main, folder /docs, then save.
-5. Open **Actions → Monitor Northern Fuels prices → Run workflow** to perform the first check.
-6. After the workflow succeeds, the dashboard should be at:
-   https://missatessatessy.github.io/Northern-Fuels-Price-Tracker/
+- Dashboard: https://missatessatessy.github.io/Northern-Fuels-Price-Tracker/
+- Data: https://missatessatessy.github.io/Northern-Fuels-Price-Tracker/data.json
+- MacroDroid alert text: https://missatessatessy.github.io/Northern-Fuels-Price-Tracker/notify.txt
 
-The MacroDroid notification endpoint will be:
-https://missatessatessy.github.io/Northern-Fuels-Price-Tracker/notify.txt
+## Collection method
 
-## What it does
+The supplier page renders prices dynamically. The scraper uses Playwright/Chromium, selects the Heating Oil filter, and reads each `.pkg-price` element inside a `.pkg-card`. Each package is tracked separately.
 
-- GitHub Actions checks the supplier page every six hours.
-- Successful observations are stored in docs/data.json; the dashboard shows current prices and history.
-- When one or more prices decrease, docs/notify.txt is updated with a dated plain-text alert. It stays unchanged until another reduction occurs.
-- MacroDroid can remember the last alert text it saw and notify only when the text changes.
+The workflow runs every six hours. Successful observations are appended to `docs/data.json`; a price reduction updates `docs/notify.txt`. If extraction fails, the job stops without overwriting the existing history.
 
-## Important verification
+## Verify the first run
 
-The supplier page's live product markup could not be verified during project generation. The scraper uses conservative matching and deliberately fails rather than writing an empty or guessed price list. After the first run, compare docs/data.json with the supplier page before relying on it. If the workflow reports that no prices could be extracted, scripts/track.py will need adapting to the site's live HTML or API.
-
-The scraper records GBP values as published. It does not assume a delivery quantity or calculate a per-litre rate.
-
-## Files
-
-- docs/index.html, docs/style.css, docs/app.js: dashboard
-- docs/data.json: price history
-- docs/notify.txt: latest price-drop event for MacroDroid
-- scripts/track.py: scraper and comparison logic
-- .github/workflows/monitor.yml: six-hour schedule
-
-## Run locally
-
-Install requests and beautifulsoup4, then run: python scripts/track.py --output docs/data.json
+Open **Actions → Monitor Northern Fuels prices → latest run → Fetch and record Heating Oil package prices**. The log should list package descriptions and prices. Compare these with the supplier's Heating Oil view before relying on alerts.
 
 ## MacroDroid 6.2.9 Pro
 
-The project root also includes Northern_Fuels_Price_Monitor.macro.
+Import `Northern_Fuels_Price_Monitor.macro`, enable it, and allow notifications. The endpoint is:
 
-1. Import the .macro file into MacroDroid.
-2. Enable the macro and allow MacroDroid to post notifications.
-3. The macro checks the notify.txt URL every six hours. Its first run records the current event as a baseline; later changes trigger a notification.
-4. The macro is configured for this repository name and GitHub username. If you choose a different repository name, edit the HTTP Request URL in the macro.
+`https://missatessatessy.github.io/Northern-Fuels-Price-Tracker/notify.txt`
 
-The macro export was assembled using the action and trigger structures from the user's MacroDroid 6.2.9 Pro export and public MacroDroid export examples. It has not been imported and run on the user's phone, so check its first run in MacroDroid's log. The scraper itself also needs a successful live-site verification before relying on alerts.
+The macro export has not been tested on your phone; check its first execution in MacroDroid's log.
+
+## Files
+
+- `docs/`: dashboard and published data
+- `scripts/track.py`: browser-based scraper
+- `.github/workflows/monitor.yml`: six-hour workflow
+- `Northern_Fuels_Price_Monitor.macro`: MacroDroid import
