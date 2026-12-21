@@ -68,13 +68,16 @@ def extract_heating_oil():
                 # and its unit in a nested span (e.g. 74<span>L</span>).
                 # Read those separately; do not infer volume from the full card text.
                 unit = card["unitText"].strip().lower()
-                amount_match = re.search(r"[0-9]+(?:[.,][0-9]+)?", card["amountText"])
+                amount_match = re.search(r"[0-9][0-9.,]*", card["amountText"])
                 if unit not in {"l", "litre", "litres", "liter", "liters"} or not amount_match:
                     continue
                 price_match = PRICE_RE.search(card["priceText"])
                 if not price_match:
                     continue
-                volume = float(amount_match.group(0).replace(",", "."))
+                # Commas in package volumes are thousands separators (e.g. 1,000 L),
+                # not decimal points. Dots remain available for fractional volumes.
+                volume_text = amount_match.group(0).replace(",", "")
+                volume = float(volume_text)
                 price = float(price_match.group(1).replace(",", ""))
                 volume_label = f"{volume:g} L"
                 products.append({
