@@ -19,21 +19,24 @@ def extract_heating_oil():
             page.goto(URL, wait_until="domcontentloaded", timeout=60000)
             page.wait_for_timeout(5000)
 
-            # Select the product category only when an exact Heating Oil control is present.
-            selected = False
-            for selector in ("button", "[role='button']", "[role='tab']", "a", "label", ".variant-group > *"):
-                for candidate in page.locator(selector).all():
-                    try:
-                        label = " ".join((candidate.inner_text(timeout=1000) or "").split()).strip().lower()
-                        if label == "heating oil":
-                            candidate.click(timeout=5000)
-                            selected = True
-                            page.wait_for_timeout(2500)
-                            break
-                    except Exception:
+            # Find the visible Heating Oil text wherever the site places its category control.
+            # The previous selector list missed the site's actual clickable element,
+            # leaving the default LPG category selected.
+            clicked = False
+            candidates = page.get_by_text("Heating Oil", exact=True).all()
+            for candidate in candidates:
+                try:
+                    if not candidate.is_visible():
                         continue
-                if selected:
-                    break
+                    candidate.click(timeout=5000)
+                    clicked = True
+                    page.wait_for_timeout(3000)
+                    # Confirm the category changed by checking for litre-based cards.
+                    units = page.locator("div.variant-group div.packages-row div.pkg-card .pkg-amount span").all_inner_texts()
+                    if any(u.strip().lower() in {"l", "litre", "litres", "liter", "liters"} for u in units):
+                        break
+                except Exception:
+                    continue
 
             # Read package cards from the exact structure identified by the user.
             page.wait_for_selector("div.variant-group div.packages-row div.pkg-card div.pkg-price", timeout=20000)
