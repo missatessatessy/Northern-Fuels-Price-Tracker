@@ -6,10 +6,10 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 URL = "https://northernfuels.im/products"
-PRICE_RE = re.compile(r"£\\s*([0-9]+(?:,[0-9]{3})*(?:\\.[0-9]{1,2})?)")
+PRICE_RE = re.compile(r"£\s*([0-9]+(?:,[0-9]{3})*(?:\.[0-9]{1,2})?)")
 # Heating oil package cards are litre-based; bottled gas cards are kg-based.
-LITRE_RE = re.compile(r"(?<![a-z0-9])([0-9]+(?:\\.[0-9]+)?)\\s*(?:l|litres?|liters?)\\b", re.I)
-KG_RE = re.compile(r"(?<![a-z0-9])([0-9]+(?:\\.[0-9]+)?)\\s*kg\\b", re.I)
+LITRE_RE = re.compile(r"(?<![a-z0-9])([0-9]+(?:\.[0-9]+)?)\s*(?:l|litres?|liters?)\b", re.I)
+KG_RE = re.compile(r"(?<![a-z0-9])([0-9]+(?:\.[0-9]+)?)\s*kg\b", re.I)
 
 def extract_heating_oil():
     with sync_playwright() as p:
@@ -39,7 +39,7 @@ def extract_heating_oil():
             page.wait_for_selector("div.variant-group div.packages-row div.pkg-card div.pkg-price", timeout=20000)
             cards = page.locator("div.variant-group div.packages-row div.pkg-card").evaluate_all("""cards => cards.map((card, index) => ({
               index,
-              text: (card.innerText || '').replace(/\\s+/g, ' ').trim(),
+              text: (card.innerText || '').replace(/\s+/g, ' ').trim(),
               priceText: (card.querySelector('div.pkg-price')?.innerText || card.querySelector('div.pkg-price')?.textContent || '').trim()
             }))""")
 
@@ -94,7 +94,7 @@ def main():
     # runs mistakenly recorded kg-based bottled gas and are intentionally ignored.
     previous = {
         p["id"]: p for p in (data.get("current") or {}).get("products", [])
-        if p.get("volume_litres") is not None or re.search(r"\\b[0-9.]+\\s*L\\b", p.get("unit", ""), re.I)
+        if p.get("volume_litres") is not None or re.search(r"\b[0-9.]+\s*L\b", p.get("unit", ""), re.I)
     }
     history_by_id = {}
     for snapshot in data.get("history", []):
@@ -131,11 +131,11 @@ def main():
     if drops:
         lines = [f"PRICE DROP | {now}"]
         lines.extend(f"{d['name']}: £{d['previous_price']:.2f} -> £{d['price']:.2f}" for d in drops)
-        notify.write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+        notify.write_text("\n".join(lines) + "\n", encoding="utf-8")
     elif not notify.exists():
-        notify.write_text("NO_PRICE_DROP_RECORDED\\n", encoding="utf-8")
+        notify.write_text("NO_PRICE_DROP_RECORDED\n", encoding="utf-8")
 
-    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Recorded {len(products)} litre-based Heating Oil packages at {now}")
     for product in products:
         print(f"{product['name']}: £{product['price']:.2f}")
