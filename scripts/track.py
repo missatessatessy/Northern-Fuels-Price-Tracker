@@ -1,17 +1,15 @@
 #!/usr/bin/env python3
-"""Track the visible Heating Oil package prices on Northern Fuels."""
-import argparse, json, re, sys, unicodedata
+"""Track Northern Fuels Heating Oil prices, identified by litre-based packages."""
+import argparse, json, re, sys
 from datetime import datetime, timezone
 from pathlib import Path
-
 from playwright.sync_api import sync_playwright
 
 URL = "https://northernfuels.im/products"
-PRICE_RE = re.compile(r"£\s*([0-9]+(?:,[0-9]{3})*(?:\.[0-9]{1,2})?)")
-
-def slug(text):
-    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
-    return re.sub(r"[^a-z0-9]+", "-", text).strip("-")[:90] or "package"
+PRICE_RE = re.compile(r"£\\s*([0-9]+(?:,[0-9]{3})*(?:\\.[0-9]{1,2})?)")
+# Heating oil package cards are litre-based; bottled gas cards are kg-based.
+LITRE_RE = re.compile(r"(?<![a-z0-9])([0-9]+(?:\\.[0-9]+)?)\\s*(?:l|litres?|liters?)\\b", re.I)
+KG_RE = re.compile(r"(?<![a-z0-9])([0-9]+(?:\\.[0-9]+)?)\\s*kg\\b", re.I)
 
 def extract_heating_oil():
     with sync_playwright() as p:
@@ -21,25 +19,12 @@ def extract_heating_oil():
             page.goto(URL, wait_until="domcontentloaded", timeout=60000)
             page.wait_for_timeout(5000)
 
-            # Select the Heating Oil product filter/tab before reading package cards.
+            # Select the product category only when an exact Heating Oil control is present.
             selected = False
-            for select in page.locator("select").all():
-                options = select.locator("option").all()
-                for option in options:
-                    label = (option.inner_text() or "").strip().lower()
-                    if label == "heating oil":
-                        select.select_option(label=option.inner_text().strip())
-                        selected = True
-                        page.wait_for_timeout(2500)
-                        break
-                if selected:
-                    break
-
-            if not selected:
-                candidates = page.locator("button, [role='button'], [role='tab'], a, .variant-group > *")
-                for candidate in candidates.all():
+            for selector in ("button", "[role='button']", "[role='tab']", "a", "label", ".variant-group > *"):
+                for candidate in page.locator(selector).all():
                     try:
-                        label = " ".join((candidate.inner_text(timeout=1500) or "").split()).lower()
+                        label = " ".join((candidate.inner_text(timeout=1000) or "").split()).strip().lower()
                         if label == "heating oil":
                             candidate.click(timeout=5000)
                             selected = True
@@ -47,47 +32,51 @@ def extract_heating_oil():
                             break
                     except Exception:
                         continue
+                if selected:
+                    break
 
-            if not selected:
-                # Last resort: click an exact visible text match, but only if it is unique.
-                matches = page.get_by_text("Heating Oil", exact=True)
-                if matches.count() == 1:
-                    matches.first.click(timeout=5000)
-                    page.wait_for_timeout(2500)
-                    selected = True
-
-            page.wait_for_selector(".pkg-card .pkg-price", timeout=20000)
-            cards = page.locator(".pkg-card").evaluate_all("""cards => cards.map((card, index) => {
-              const price = card.querySelector('.pkg-price');
-              if (!price) return null;
-              return {
-                index,
-                text: (card.innerText || '').replace(/\\s+/g, ' ').trim(),
-                priceText: (price.innerText || price.textContent || '').trim()
-              };
-            }).filter(Boolean)""")
+            # Read package cards from the exact structure identified by the user.
+            page.wait_for_selector("div.variant-group div.packages-row div.pkg-card div.pkg-price", timeout=20000)
+            cards = page.locator("div.variant-group div.packages-row div.pkg-card").evaluate_all("""cards => cards.map((card, index) => ({
+              index,
+              text: (card.innerText || '').replace(/\\s+/g, ' ').trim(),
+              priceText: (card.querySelector('div.pkg-price')?.innerText || card.querySelector('div.pkg-price')?.textContent || '').trim()
+            }))""")
 
             products = []
             for card in cards:
+                text = card["text"]
+                # Positive litre-volume identification, plus explicit kg exclusion.
+                litre = LITRE_RE.search(text)
+                if not litre or KG_RE.search(text):
+                    continue
                 match = PRICE_RE.search(card["priceText"])
                 if not match:
                     continue
+                volume = float(litre.group(1))
                 price = float(match.group(1).replace(",", ""))
-                description = card["text"]
-                description = PRICE_RE.sub("", description)
-                description = " ".join(description.split()).strip(" |·-")
-                if not description:
-                    description = f"Package {card['index'] + 1}"
+                volume_label = f"{volume:g} L"
                 products.append({
-                    "id": "heating-oil-" + slug(description),
-                    "name": "Heating Oil — " + description,
+                    "id": f"heating-oil-{volume:g}l",
+                    "name": f"Heating Oil — {volume_label}",
                     "price": round(price, 2),
-                    "unit": "GBP"
+                    "unit": volume_label,
+                    "volume_litres": volume
                 })
 
+            # No silent fallback to whichever category happens to be selected.
             if not products:
-                raise RuntimeError("Heating Oil was selected, but no prices were found in .pkg-card .pkg-price.")
-            return products
+                card_summary = " | ".join(c["text"][:180] for c in cards[:8])
+                raise RuntimeError(
+                    "No litre-based package cards were found. Refusing to record possible gas bottles. "
+                    "Check the Heating Oil filter and card text. Visible cards: " + card_summary
+                )
+
+            # Avoid duplicate cards for the same package volume.
+            deduped = {}
+            for product in products:
+                deduped[product["id"]] = product
+            return sorted(deduped.values(), key=lambda p: p["volume_litres"])
         finally:
             browser.close()
 
@@ -95,20 +84,25 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", default="docs/data.json")
     args = parser.parse_args()
-
     products = extract_heating_oil()
     now = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     path = Path(args.output)
     path.parent.mkdir(parents=True, exist_ok=True)
     data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"source_url": URL, "current": None, "history": [], "changes": []}
 
-    previous = {p["id"]: p for p in (data.get("current") or {}).get("products", [])}
+    # Only compare with prior litre-based Heating Oil entries. Earlier scraper
+    # runs mistakenly recorded kg-based bottled gas and are intentionally ignored.
+    previous = {
+        p["id"]: p for p in (data.get("current") or {}).get("products", [])
+        if p.get("volume_litres") is not None or re.search(r"\\b[0-9.]+\\s*L\\b", p.get("unit", ""), re.I)
+    }
     history_by_id = {}
     for snapshot in data.get("history", []):
         for item in snapshot.get("products", []):
-            history_by_id.setdefault(item["id"], []).append(item["price"])
+            if item.get("volume_litres") is not None:
+                history_by_id.setdefault(item["id"], []).append(item["price"])
 
-    changes = data.get("changes", [])
+    changes = [c for c in data.get("changes", []) if c.get("id") in previous]
     drops = []
     for product in products:
         old = previous.get(product["id"])
@@ -129,19 +123,20 @@ def main():
 
     snapshot = {"checked_at": now, "products": products}
     data["source_url"], data["current"] = URL, snapshot
-    data.setdefault("history", []).append(snapshot)
+    data["history"] = [s for s in data.get("history", []) if any(p.get("volume_litres") is not None for p in s.get("products", []))]
+    data["history"].append(snapshot)
     data["history"], data["changes"] = data["history"][-2920:], changes[-1000:]
 
     notify = path.parent / "notify.txt"
     if drops:
         lines = [f"PRICE DROP | {now}"]
         lines.extend(f"{d['name']}: £{d['previous_price']:.2f} -> £{d['price']:.2f}" for d in drops)
-        notify.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        notify.write_text("\\n".join(lines) + "\\n", encoding="utf-8")
     elif not notify.exists():
-        notify.write_text("NO_PRICE_DROP_RECORDED\n", encoding="utf-8")
+        notify.write_text("NO_PRICE_DROP_RECORDED\\n", encoding="utf-8")
 
-    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Recorded {len(products)} Heating Oil package prices at {now}")
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    print(f"Recorded {len(products)} litre-based Heating Oil packages at {now}")
     for product in products:
         print(f"{product['name']}: £{product['price']:.2f}")
 
