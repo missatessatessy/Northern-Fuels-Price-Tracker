@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b2a">
+  <title>Northern Fuels Price Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">NF</div>
+    <div>
+      <div class="eyebrow">ISLE OF MAN · HOME HEATING</div>
+      <h1>Northern Fuels <span>Price Tracker</span></h1>
+    </div>
+    <a class="source-link" href="https://northernfuels.im/products" target="_blank" rel="noreferrer">Supplier website ↗</a>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <p class="eyebrow">PRICE MONITOR</p>
+        <h2>Know when the price drops.</h2>
+        <p class="intro-copy">A running record of published Northern Fuels product prices, with reductions and new lows brought to the surface.</p>
+      </div>
+      <div class="status-panel">
+        <span class="status-dot" id="status-dot"></span>
+        <div><strong id="status-title">Loading price data</strong><small id="last-checked">Checking latest recorded update…</small></div>
+      </div>
+    </section>
+    <section class="stats" aria-label="Price summary">
+      <article class="stat-card"><span class="stat-label">PRODUCTS TRACKED</span><strong id="product-count">—</strong><small>Currently listed by the tracker</small></article>
+      <article class="stat-card"><span class="stat-label">PRICE REDUCTIONS</span><strong id="drop-count">—</strong><small>Since the previous check</small></article>
+      <article class="stat-card"><span class="stat-label">NEW RECORD LOWS</span><strong id="low-count">—</strong><small>Across recorded history</small></article>
+    </section>
+    <section class="section-head">
+      <div><p class="eyebrow">LIVE SNAPSHOT</p><h2>Current prices</h2></div>
+      <div class="legend"><span class="legend-drop">↓ Price reduced</span><span class="legend-low">✦ Record low</span></div>
+    </section>
+    <section id="products" class="product-grid"><div class="empty-state">Loading products…</div></section>
+    <section class="history-section">
+      <div class="section-head">
+        <div><p class="eyebrow">PRICE MOVEMENT</p><h2>Price history</h2></div>
+        <select id="product-select" aria-label="Choose product"><option value="">Select a product</option></select>
+      </div>
+      <div class="chart-card">
+        <div class="chart-summary"><div><span class="stat-label">RECORDED RANGE</span><strong id="range-label">—</strong></div><div><span class="stat-label">CHANGE OVER PERIOD</span><strong id="change-label">—</strong></div></div>
+        <div class="chart-wrap"><canvas id="price-chart" role="img" aria-label="Price history chart"></canvas><div id="chart-empty" class="chart-empty">Price history will appear after the first successful checks.</div></div>
+        <div class="chart-foot"><span>Prices are shown in GBP (£).</span><span id="chart-period">All available history</span></div>
+      </div>
+    </section>
+    <section class="changes-section">
+      <div class="section-head"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>Price changes</h2></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Product</th><th>Previous</th><th>Now</th><th>Difference</th><th>Recorded</th></tr></thead><tbody id="changes-body"><tr><td colspan="5" class="muted">No price changes recorded yet.</td></tr></tbody></table></div>
+    </section>
+    <footer>
+      <p>Data is collected automatically from Northern Fuels' public products page. Prices are indicative of the information published there and should be confirmed with the supplier before ordering.</p>
+      <p><a href="https://northernfuels.im/products" target="_blank" rel="noreferrer">View Northern Fuels products ↗</a></p>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
