@@ -28,6 +28,22 @@
         <div><strong id="status-title">Loading price data</strong><small id="last-checked">Checking latest recorded update…</small></div>
       </div>
     </section>
+    <section class="range-tracker" aria-label="Overall price per litre range">
+      <div class="section-head">
+        <div><p class="eyebrow">MARKET-WIDE OVERVIEW</p><h2>Price per litre range</h2><p class="range-intro">The cheapest and most expensive price per litre across all available package sizes at each check.</p></div>
+        <span class="range-updated" id="range-updated">Based on latest check</span>
+      </div>
+      <div class="range-cards">
+        <article class="range-card range-min"><span class="stat-label">LOWEST PRICE PER LITRE</span><strong id="overall-min">—</strong><small id="overall-min-volume">Across all package sizes</small></article>
+        <article class="range-card range-max"><span class="stat-label">HIGHEST PRICE PER LITRE</span><strong id="overall-max">—</strong><small id="overall-max-volume">Across all package sizes</small></article>
+        <article class="range-card range-spread"><span class="stat-label">PRICE DIFFERENCE</span><strong id="overall-spread">—</strong><small>Gap between the lowest and highest rates</small></article>
+      </div>
+      <div class="range-chart-card">
+        <div class="range-chart-heading"><strong>How the price range changes over time</strong><div class="range-legend"><span class="legend-min">Lowest rate</span><span class="legend-max">Highest rate</span></div></div>
+        <div class="range-chart-wrap"><canvas id="range-chart" role="img" aria-label="Chart showing the lowest and highest price per litre across all package sizes over time"></canvas><div id="range-chart-empty" class="chart-empty">The range history will build as the tracker completes more checks.</div></div>
+        <div class="chart-foot"><span>Each point uses the minimum or maximum pence-per-litre rate from all packages available at that check.</span><span id="range-history-count">—</span></div>
+      </div>
+    </section>
     <section class="stats" aria-label="Price summary">
       <article class="stat-card"><span class="stat-label">PRODUCTS TRACKED</span><strong id="product-count">—</strong><small>Currently listed by the tracker</small></article>
       <article class="stat-card"><span class="stat-label">PRICE REDUCTIONS</span><strong id="drop-count">—</strong><small>Since the previous check</small></article>
