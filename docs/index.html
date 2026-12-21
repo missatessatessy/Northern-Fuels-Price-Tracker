@@ -41,12 +41,15 @@
     <section class="history-section">
       <div class="section-head">
         <div><p class="eyebrow">PRICE MOVEMENT</p><h2>Price history</h2></div>
-        <select id="product-select" aria-label="Choose product"><option value="">Select a product</option></select>
+        <div class="chart-controls">
+          <select id="product-select" aria-label="Choose product"><option value="">Select a product</option></select>
+          <select id="chart-mode" aria-label="Choose price measure"><option value="total">Total package price (£)</option><option value="litre">Price per litre (p/L)</option></select>
+        </div>
       </div>
       <div class="chart-card">
         <div class="chart-summary"><div><span class="stat-label">RECORDED RANGE</span><strong id="range-label">—</strong></div><div><span class="stat-label">CHANGE OVER PERIOD</span><strong id="change-label">—</strong></div></div>
         <div class="chart-wrap"><canvas id="price-chart" role="img" aria-label="Price history chart"></canvas><div id="chart-empty" class="chart-empty">Price history will appear after the first successful checks.</div></div>
-        <div class="chart-foot"><span>Prices are shown in GBP (£).</span><span id="chart-period">All available history</span></div>
+        <div class="chart-foot"><span>Prices are shown in GBP (£) or pence per litre (p/L).</span><span id="chart-period">All available history</span></div>
       </div>
     </section>
     <section class="changes-section">
