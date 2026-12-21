@@ -1,0 +1,33 @@
+name: Monitor Northern Fuels prices
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check-prices:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install scraper dependencies
+        run: pip install requests beautifulsoup4
+      - name: Fetch and record prices
+        run: python scripts/track.py --output docs/data.json
+      - name: Commit price history
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data.json docs/notify.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Northern Fuels price history"
+            git push
+          fi
