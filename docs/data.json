@@ -1,6 +1,302 @@
 {
   "source_url": "https://northernfuels.im/products",
-  "current": null,
-  "history": [],
+  "current": {
+    "checked_at": "2026-12-21T11:23:47Z",
+    "products": [
+      {
+        "id": "heating-oil-47kg-5-vat-inc-add-to-basket",
+        "name": "Heating Oil — 47kg (5% VAT inc.) Add to Basket",
+        "price": 110.45,
+        "unit": "GBP",
+        "previous_price": null,
+        "change_amount": null,
+        "change": "new",
+        "lowest_price": 110.45,
+        "is_record_low": false
+      },
+      {
+        "id": "heating-oil-18kg-5-vat-inc-add-to-basket",
+        "name": "Heating Oil — 18kg (5% VAT inc.) Add to Basket",
+        "price": 84.95,
+        "unit": "GBP",
+        "previous_price": null,
+        "change_amount": null,
+        "change": "new",
+        "lowest_price": 84.95,
+        "is_record_low": false
+      },
+      {
+        "id": "heating-oil-17kg-5-vat-inc-add-to-basket",
+        "name": "Heating Oil — 17kg (5% VAT inc.) Add to Basket",
+        "price": 80.75,
+        "unit": "GBP",
+        "previous_price": null,
+        "change_amount": null,
+        "change": "new",
+        "lowest_price": 80.75,
+        "is_record_low": false
+      },
+      {
+        "id": "heating-oil-13kg-5-vat-inc-add-to-basket",
+        "name": "Heating Oil — 13kg (5% VAT inc.) Add to Basket",
+        "price": 64.2,
+        "unit": "GBP",
+        "previous_price": null,
+        "change_amount": null,
+        "change": "new",
+        "lowest_price": 64.2,
+        "is_record_low": false
+      },
+      {
+        "id": "heating-oil-6kg-5-vat-inc-add-to-basket",
+        "name": "Heating Oil — 6kg (5% VAT inc.) Add to Basket",
+        "price": 51.75,
+        "unit": "GBP",
+        "previous_price": null,
+        "change_amount": null,
+        "change": "new",
+        "lowest_price": 51.75,
+        "is_record_low": false
+      },
+      {
+        "id": "heating-oil-3-9kg-5-vat-inc-add-to-basket",
+        "name": "Heating Oil — 3.9kg (5% VAT inc.) Add to Basket",
+        "price": 44.15,
+        "unit": "GBP",
+        "previous_price": null,
+        "change_amount": null,
+        "change": "new",
+        "lowest_price": 44.15,
+        "is_record_low": false
+      },
+      {
+        "id": "heating-oil-13kg-5-vat-inc-add-to-basket",
+        "name": "Heating Oil — 13kg (5% VAT inc.) Add to Basket",
+        "price": 64.2,
+        "unit": "GBP",
+        "previous_price": null,
+        "change_amount": null,
+        "change": "new",
+        "lowest_price": 64.2,
+        "is_record_low": false
+      },
+      {
+        "id": "heating-oil-6kg-5-vat-inc-add-to-basket",
+        "name": "Heating Oil — 6kg (5% VAT inc.) Add to Basket",
+        "price": 51.75,
+        "unit": "GBP",
+        "previous_price": null,
+        "change_amount": null,
+        "change": "new",
+        "lowest_price": 51.75,
+        "is_record_low": false
+      },
+      {
+        "id": "heating-oil-15kg-5-vat-inc-add-to-basket",
+        "name": "Heating Oil — 15kg (5% VAT inc.) Add to Basket",
+        "price": 99.45,
+        "unit": "GBP",
+        "previous_price": null,
+        "change_amount": null,
+        "change": "new",
+        "lowest_price": 99.45,
+        "is_record_low": false
+      },
+      {
+        "id": "heating-oil-7kg-5-vat-inc-add-to-basket",
+        "name": "Heating Oil — 7kg (5% VAT inc.) Add to Basket",
+        "price": 70.2,
+        "unit": "GBP",
+        "previous_price": null,
+        "change_amount": null,
+        "change": "new",
+        "lowest_price": 70.2,
+        "is_record_low": false
+      },
+      {
+        "id": "heating-oil-4-5kg-5-vat-inc-add-to-basket",
+        "name": "Heating Oil — 4.5kg (5% VAT inc.) Add to Basket",
+        "price": 55.99,
+        "unit": "GBP",
+        "previous_price": null,
+        "change_amount": null,
+        "change": "new",
+        "lowest_price": 55.99,
+        "is_record_low": false
+      },
+      {
+        "id": "heating-oil-907-5-vat-inc-add-to-basket",
+        "name": "Heating Oil — 907 (5% VAT inc.) Add to Basket",
+        "price": 57.99,
+        "unit": "GBP",
+        "previous_price": null,
+        "change_amount": null,
+        "change": "new",
+        "lowest_price": 57.99,
+        "is_record_low": false
+      },
+      {
+        "id": "heating-oil-904-5-vat-inc-add-to-basket",
+        "name": "Heating Oil — 904 (5% VAT inc.) Add to Basket",
+        "price": 52.99,
+        "unit": "GBP",
+        "previous_price": null,
+        "change_amount": null,
+        "change": "new",
+        "lowest_price": 52.99,
+        "is_record_low": false
+      }
+    ]
+  },
+  "history": [
+    {
+      "checked_at": "2026-12-21T11:23:47Z",
+      "products": [
+        {
+          "id": "heating-oil-47kg-5-vat-inc-add-to-basket",
+          "name": "Heating Oil — 47kg (5% VAT inc.) Add to Basket",
+          "price": 110.45,
+          "unit": "GBP",
+          "previous_price": null,
+          "change_amount": null,
+          "change": "new",
+          "lowest_price": 110.45,
+          "is_record_low": false
+        },
+        {
+          "id": "heating-oil-18kg-5-vat-inc-add-to-basket",
+          "name": "Heating Oil — 18kg (5% VAT inc.) Add to Basket",
+          "price": 84.95,
+          "unit": "GBP",
+          "previous_price": null,
+          "change_amount": null,
+          "change": "new",
+          "lowest_price": 84.95,
+          "is_record_low": false
+        },
+        {
+          "id": "heating-oil-17kg-5-vat-inc-add-to-basket",
+          "name": "Heating Oil — 17kg (5% VAT inc.) Add to Basket",
+          "price": 80.75,
+          "unit": "GBP",
+          "previous_price": null,
+          "change_amount": null,
+          "change": "new",
+          "lowest_price": 80.75,
+          "is_record_low": false
+        },
+        {
+          "id": "heating-oil-13kg-5-vat-inc-add-to-basket",
+          "name": "Heating Oil — 13kg (5% VAT inc.) Add to Basket",
+          "price": 64.2,
+          "unit": "GBP",
+          "previous_price": null,
+          "change_amount": null,
+          "change": "new",
+          "lowest_price": 64.2,
+          "is_record_low": false
+        },
+        {
+          "id": "heating-oil-6kg-5-vat-inc-add-to-basket",
+          "name": "Heating Oil — 6kg (5% VAT inc.) Add to Basket",
+          "price": 51.75,
+          "unit": "GBP",
+          "previous_price": null,
+          "change_amount": null,
+          "change": "new",
+          "lowest_price": 51.75,
+          "is_record_low": false
+        },
+        {
+          "id": "heating-oil-3-9kg-5-vat-inc-add-to-basket",
+          "name": "Heating Oil — 3.9kg (5% VAT inc.) Add to Basket",
+          "price": 44.15,
+          "unit": "GBP",
+          "previous_price": null,
+          "change_amount": null,
+          "change": "new",
+          "lowest_price": 44.15,
+          "is_record_low": false
+        },
+        {
+          "id": "heating-oil-13kg-5-vat-inc-add-to-basket",
+          "name": "Heating Oil — 13kg (5% VAT inc.) Add to Basket",
+          "price": 64.2,
+          "unit": "GBP",
+          "previous_price": null,
+          "change_amount": null,
+          "change": "new",
+          "lowest_price": 64.2,
+          "is_record_low": false
+        },
+        {
+          "id": "heating-oil-6kg-5-vat-inc-add-to-basket",
+          "name": "Heating Oil — 6kg (5% VAT inc.) Add to Basket",
+          "price": 51.75,
+          "unit": "GBP",
+          "previous_price": null,
+          "change_amount": null,
+          "change": "new",
+          "lowest_price": 51.75,
+          "is_record_low": false
+        },
+        {
+          "id": "heating-oil-15kg-5-vat-inc-add-to-basket",
+          "name": "Heating Oil — 15kg (5% VAT inc.) Add to Basket",
+          "price": 99.45,
+          "unit": "GBP",
+          "previous_price": null,
+          "change_amount": null,
+          "change": "new",
+          "lowest_price": 99.45,
+          "is_record_low": false
+        },
+        {
+          "id": "heating-oil-7kg-5-vat-inc-add-to-basket",
+          "name": "Heating Oil — 7kg (5% VAT inc.) Add to Basket",
+          "price": 70.2,
+          "unit": "GBP",
+          "previous_price": null,
+          "change_amount": null,
+          "change": "new",
+          "lowest_price": 70.2,
+          "is_record_low": false
+        },
+        {
+          "id": "heating-oil-4-5kg-5-vat-inc-add-to-basket",
+          "name": "Heating Oil — 4.5kg (5% VAT inc.) Add to Basket",
+          "price": 55.99,
+          "unit": "GBP",
+          "previous_price": null,
+          "change_amount": null,
+          "change": "new",
+          "lowest_price": 55.99,
+          "is_record_low": false
+        },
+        {
+          "id": "heating-oil-907-5-vat-inc-add-to-basket",
+          "name": "Heating Oil — 907 (5% VAT inc.) Add to Basket",
+          "price": 57.99,
+          "unit": "GBP",
+          "previous_price": null,
+          "change_amount": null,
+          "change": "new",
+          "lowest_price": 57.99,
+          "is_record_low": false
+        },
+        {
+          "id": "heating-oil-904-5-vat-inc-add-to-basket",
+          "name": "Heating Oil — 904 (5% VAT inc.) Add to Basket",
+          "price": 52.99,
+          "unit": "GBP",
+          "previous_price": null,
+          "change_amount": null,
+          "change": "new",
+          "lowest_price": 52.99,
+          "is_record_low": false
+        }
+      ]
+    }
+  ],
   "changes": []
 }
