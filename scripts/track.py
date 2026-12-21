@@ -37,24 +37,34 @@ def extract_heating_oil():
 
             # Read package cards from the exact structure identified by the user.
             page.wait_for_selector("div.variant-group div.packages-row div.pkg-card div.pkg-price", timeout=20000)
-            cards = page.locator("div.variant-group div.packages-row div.pkg-card").evaluate_all("""cards => cards.map((card, index) => ({
-              index,
-              text: (card.innerText || '').replace(/\s+/g, ' ').trim(),
-              priceText: (card.querySelector('div.pkg-price')?.innerText || card.querySelector('div.pkg-price')?.textContent || '').trim()
-            }))""")
+            cards = page.locator("div.variant-group div.packages-row div.pkg-card").evaluate_all("""cards => cards.map((card, index) => {
+              const amount = card.querySelector('.pkg-amount');
+              const amountText = (amount?.innerText || amount?.textContent || '').replace(/\\s+/g, ' ').trim();
+              const unitText = (amount?.querySelector('span')?.innerText || amount?.querySelector('span')?.textContent || '').trim();
+              const priceText = (card.querySelector('.pkg-price')?.innerText || card.querySelector('.pkg-price')?.textContent || '').trim();
+              return {
+                index,
+                amountText,
+                unitText,
+                priceText,
+                text: (card.innerText || '').replace(/\\s+/g, ' ').trim()
+              };
+            })""")
 
             products = []
             for card in cards:
-                text = card["text"]
-                # Positive litre-volume identification, plus explicit kg exclusion.
-                litre = LITRE_RE.search(text)
-                if not litre or KG_RE.search(text):
+                # The site's actual markup puts the volume in .pkg-amount
+                # and its unit in a nested span (e.g. 74<span>L</span>).
+                # Read those separately; do not infer volume from the full card text.
+                unit = card["unitText"].strip().lower()
+                amount_match = re.search(r"[0-9]+(?:[.,][0-9]+)?", card["amountText"])
+                if unit not in {"l", "litre", "litres", "liter", "liters"} or not amount_match:
                     continue
-                match = PRICE_RE.search(card["priceText"])
-                if not match:
+                price_match = PRICE_RE.search(card["priceText"])
+                if not price_match:
                     continue
-                volume = float(litre.group(1))
-                price = float(match.group(1).replace(",", ""))
+                volume = float(amount_match.group(0).replace(",", "."))
+                price = float(price_match.group(1).replace(",", ""))
                 volume_label = f"{volume:g} L"
                 products.append({
                     "id": f"heating-oil-{volume:g}l",
