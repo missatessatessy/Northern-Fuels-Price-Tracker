@@ -1,0 +1,118 @@
+{
+  "last_updated": "2026-12-22",
+  "comparison_quantities_litres": [
+    250,
+    500,
+    900,
+    1000
+  ],
+  "suppliers": [
+    {
+      "name": "Manx Petroleum",
+      "quote_date": "2026-12-16",
+      "vat_included": true,
+      "delivery_included": true,
+      "minimum_delivery_litres": 250,
+      "notes": "All prices include VAT and delivery. Prices subject to change.",
+      "prices": [
+        {
+          "litres": 250,
+          "total": 290.06
+        },
+        {
+          "litres": 300,
+          "total": 341.78
+        },
+        {
+          "litres": 400,
+          "total": 438.9
+        },
+        {
+          "litres": 450,
+          "total": 481.95
+        },
+        {
+          "litres": 500,
+          "total": 535.5
+        },
+        {
+          "litres": 700,
+          "total": 735
+        },
+        {
+          "litres": 900,
+          "total": 926.1
+        },
+        {
+          "litres": 1000,
+          "total": 1029
+        },
+        {
+          "litres": 2000,
+          "total": 2047.5
+        }
+      ]
+    },
+    {
+      "name": "Ellan Vannin Fuels",
+      "quote_date": "2026-12-21",
+      "vat_included": true,
+      "delivery_included": true,
+      "minimum_delivery_litres": 250,
+      "notes": "No delivery charge. Quoted rates were supplied excluding VAT; totals shown here include 5% VAT. Prices may change with shipments.",
+      "prices": [
+        {
+          "litres": 250,
+          "total": 296.36
+        },
+        {
+          "litres": 500,
+          "total": 550.73
+        },
+        {
+          "litres": 900,
+          "total": 953.51
+        },
+        {
+          "litres": 1000,
+          "total": 1059.45
+        }
+      ]
+    },
+    {
+      "name": "Northern Fuels",
+      "quote_date": "2026-12-21",
+      "vat_included": true,
+      "delivery_included": true,
+      "minimum_delivery_litres": null,
+      "notes": "Published website prices captured by the tracker. Confirm final price and delivery terms with supplier.",
+      "prices": [
+        {
+          "litres": 250,
+          "total": 300.53
+        },
+        {
+          "litres": 500,
+          "total": 557.41
+        },
+        {
+          "litres": 900,
+          "total": 978.69
+        },
+        {
+          "litres": 1000,
+          "total": 1083.34
+        }
+      ]
+    },
+    {
+      "name": "Island Fuels",
+      "quote_date": null,
+      "vat_included": null,
+      "delivery_included": null,
+      "minimum_delivery_litres": null,
+      "notes": "Quotation requested; no response received yet.",
+      "prices": []
+    }
+  ]
+}
