@@ -83,9 +83,9 @@
       "name": "Northern Fuels",
       "quote_date": "2026-12-21",
       "vat_included": true,
-      "delivery_included": true,
+      "delivery_included": null,
       "minimum_delivery_litres": null,
-      "notes": "Published website prices captured by the tracker. Confirm final price and delivery terms with supplier.",
+      "notes": "Published website product prices. VAT appears included in the displayed prices; delivery terms are not separately confirmed.",
       "prices": [
         {
           "litres": 250,
