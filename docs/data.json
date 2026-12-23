@@ -1,7 +1,7 @@
 {
   "source_url": "https://northernfuels.im/products",
   "current": {
-    "checked_at": "2026-12-22T19:26:24Z",
+    "checked_at": "2026-12-23T06:13:40Z",
     "products": [
       {
         "id": "heating-oil-74l",
@@ -1509,6 +1509,263 @@
     },
     {
       "checked_at": "2026-12-22T19:26:24Z",
+      "products": [
+        {
+          "id": "heating-oil-74l",
+          "name": "Heating Oil — 74 L",
+          "price": 100.0,
+          "unit": "74 L",
+          "volume_litres": 74.0,
+          "previous_price": 100.0,
+          "change_amount": 0.0,
+          "change": "same",
+          "lowest_price": 100,
+          "is_record_low": false
+        },
+        {
+          "id": "heating-oil-100l",
+          "name": "Heating Oil — 100 L",
+          "price": 135.14,
+          "unit": "100 L",
+          "volume_litres": 100.0,
+          "previous_price": 135.14,
+          "change_amount": 0.0,
+          "change": "same",
+          "lowest_price": 135.14,
+          "is_record_low": false
+        },
+        {
+          "id": "heating-oil-148l",
+          "name": "Heating Oil — 148 L",
+          "price": 200.0,
+          "unit": "148 L",
+          "volume_litres": 148.0,
+          "previous_price": 200.0,
+          "change_amount": 0.0,
+          "change": "same",
+          "lowest_price": 200,
+          "is_record_low": false
+        },
+        {
+          "id": "heating-oil-200l",
+          "name": "Heating Oil — 200 L",
+          "price": 243.06,
+          "unit": "200 L",
+          "volume_litres": 200.0,
+          "previous_price": 243.06,
+          "change_amount": 0.0,
+          "change": "same",
+          "lowest_price": 243.06,
+          "is_record_low": false
+        },
+        {
+          "id": "heating-oil-206l",
+          "name": "Heating Oil — 206 L",
+          "price": 250.0,
+          "unit": "206 L",
+          "volume_litres": 206.0,
+          "previous_price": 250.0,
+          "change_amount": 0.0,
+          "change": "same",
+          "lowest_price": 250,
+          "is_record_low": false
+        },
+        {
+          "id": "heating-oil-250l",
+          "name": "Heating Oil — 250 L",
+          "price": 300.53,
+          "unit": "250 L",
+          "volume_litres": 250.0,
+          "previous_price": 300.53,
+          "change_amount": 0.0,
+          "change": "same",
+          "lowest_price": 300.53,
+          "is_record_low": false
+        },
+        {
+          "id": "heating-oil-298l",
+          "name": "Heating Oil — 298 L",
+          "price": 350.0,
+          "unit": "298 L",
+          "volume_litres": 298.0,
+          "previous_price": 350.0,
+          "change_amount": 0.0,
+          "change": "same",
+          "lowest_price": 350,
+          "is_record_low": false
+        },
+        {
+          "id": "heating-oil-300l",
+          "name": "Heating Oil — 300 L",
+          "price": 352.6,
+          "unit": "300 L",
+          "volume_litres": 300.0,
+          "previous_price": 352.6,
+          "change_amount": 0.0,
+          "change": "same",
+          "lowest_price": 352.6,
+          "is_record_low": false
+        },
+        {
+          "id": "heating-oil-340l",
+          "name": "Heating Oil — 340 L",
+          "price": 400.0,
+          "unit": "340 L",
+          "volume_litres": 340.0,
+          "previous_price": 400.0,
+          "change_amount": 0.0,
+          "change": "same",
+          "lowest_price": 400,
+          "is_record_low": false
+        },
+        {
+          "id": "heating-oil-400l",
+          "name": "Heating Oil — 400 L",
+          "price": 456.5,
+          "unit": "400 L",
+          "volume_litres": 400.0,
+          "previous_price": 456.5,
+          "change_amount": 0.0,
+          "change": "same",
+          "lowest_price": 456.5,
+          "is_record_low": false
+        },
+        {
+          "id": "heating-oil-438l",
+          "name": "Heating Oil — 438 L",
+          "price": 500.0,
+          "unit": "438 L",
+          "volume_litres": 438.0,
+          "previous_price": 500.0,
+          "change_amount": 0.0,
+          "change": "same",
+          "lowest_price": 500,
+          "is_record_low": false
+        },
+        {
+          "id": "heating-oil-450l",
+          "name": "Heating Oil — 450 L",
+          "price": 506.67,
+          "unit": "450 L",
+          "volume_litres": 450.0,
+          "previous_price": 506.67,
+          "change_amount": 0.0,
+          "change": "same",
+          "lowest_price": 506.67,
+          "is_record_low": false
+        },
+        {
+          "id": "heating-oil-500l",
+          "name": "Heating Oil — 500 L",
+          "price": 557.41,
+          "unit": "500 L",
+          "volume_litres": 500.0,
+          "previous_price": 557.41,
+          "change_amount": 0.0,
+          "change": "same",
+          "lowest_price": 557.41,
+          "is_record_low": false
+        },
+        {
+          "id": "heating-oil-538l",
+          "name": "Heating Oil — 538 L",
+          "price": 600.0,
+          "unit": "538 L",
+          "volume_litres": 538.0,
+          "previous_price": 600.0,
+          "change_amount": 0.0,
+          "change": "same",
+          "lowest_price": 600,
+          "is_record_low": false
+        },
+        {
+          "id": "heating-oil-600l",
+          "name": "Heating Oil — 600 L",
+          "price": 661.52,
+          "unit": "600 L",
+          "volume_litres": 600.0,
+          "previous_price": 661.52,
+          "change_amount": 0.0,
+          "change": "same",
+          "lowest_price": 661.52,
+          "is_record_low": false
+        },
+        {
+          "id": "heating-oil-700l",
+          "name": "Heating Oil — 700 L",
+          "price": 767.27,
+          "unit": "700 L",
+          "volume_litres": 700.0,
+          "previous_price": 767.27,
+          "change_amount": 0.0,
+          "change": "same",
+          "lowest_price": 767.27,
+          "is_record_low": false
+        },
+        {
+          "id": "heating-oil-800l",
+          "name": "Heating Oil — 800 L",
+          "price": 873.95,
+          "unit": "800 L",
+          "volume_litres": 800.0,
+          "previous_price": 873.95,
+          "change_amount": 0.0,
+          "change": "same",
+          "lowest_price": 873.95,
+          "is_record_low": false
+        },
+        {
+          "id": "heating-oil-900l",
+          "name": "Heating Oil — 900 L",
+          "price": 978.69,
+          "unit": "900 L",
+          "volume_litres": 900.0,
+          "previous_price": 978.69,
+          "change_amount": 0.0,
+          "change": "same",
+          "lowest_price": 978.69,
+          "is_record_low": false
+        },
+        {
+          "id": "heating-oil-1000l",
+          "name": "Heating Oil — 1000 L",
+          "price": 1083.34,
+          "unit": "1000 L",
+          "volume_litres": 1000.0,
+          "previous_price": 1083.34,
+          "change_amount": 0.0,
+          "change": "same",
+          "lowest_price": 1083.34,
+          "is_record_low": false
+        },
+        {
+          "id": "heating-oil-1200l",
+          "name": "Heating Oil — 1200 L",
+          "price": 1297.84,
+          "unit": "1200 L",
+          "volume_litres": 1200.0,
+          "previous_price": 1297.84,
+          "change_amount": 0.0,
+          "change": "same",
+          "lowest_price": 1297.84,
+          "is_record_low": false
+        },
+        {
+          "id": "heating-oil-1500l",
+          "name": "Heating Oil — 1500 L",
+          "price": 1622.3,
+          "unit": "1500 L",
+          "volume_litres": 1500.0,
+          "previous_price": 1622.3,
+          "change_amount": 0.0,
+          "change": "same",
+          "lowest_price": 1622.3,
+          "is_record_low": false
+        }
+      ]
+    },
+    {
+      "checked_at": "2026-12-23T06:13:40Z",
       "products": [
         {
           "id": "heating-oil-74l",
